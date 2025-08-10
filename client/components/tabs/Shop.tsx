@@ -41,17 +41,17 @@ const Shop: React.FC<ShopProps> = ({ userData }) => {
             <ScrollView contentContainerStyle={styles.list}>
                 <Text style={styles.sectionTitle}>⏰ Limited-Time Deals</Text>
                 {limitedTimeDeals.map((deal) => (
-                <DealCard key={deal.id} deal={deal} />
+                <DealCard key={deal.id} deal={deal} uid={userData.uid}/>
                 ))}
 
                 <Text style={styles.sectionTitle}>🏷️ Permanent Deals</Text>
                 {permanentDeals.map((deal) => (
-                <DealCard key={deal.id} deal={deal} />
+                <DealCard key={deal.id} deal={deal} uid={userData.uid}/>
                 ))}
             </ScrollView>
         </View>
     );
-    }
+  }
 
 // deal type
 type Deal = {
@@ -63,26 +63,55 @@ type Deal = {
   type: 'permanent' | 'limited';
 };
 
-const DealCard = ({ deal }: { deal: Deal }) => (
-  <View style={styles.card}>
-    <Text style={styles.title}>{deal.title}</Text>
-    <Text style={styles.description}>{deal.description}</Text>
-    <Text style={styles.price}>Price: {deal.price} pts</Text>
+type DealCardProps = {
+  deal: Deal;
+  uid: string;
+}
 
-    {deal.expiresAt !== null && 
-        <Text>
-            Expires on {deal.expiresAt}
-        </Text>
+const DealCard: React.FC<DealCardProps> = ({ deal, uid }) => {
+  const handleRedeem = async () => {
+    try {
+      const res = await fetch('http://localhost:5002/deal/claim-deal', {
+        method: 'POST',
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ uid, deal }),
+      });
+
+      const data = await res.json();
+
+      if (res.ok) {
+        alert(`✅ You claimed: ${deal.title}`);
+      } else {
+        alert(`❌ Error: ${data.error || "Failed to claim deal"}`);
+      }
     }
+    catch(e) {
+      console.error("Redeem error:", e);
+      alert("❌ Something went wrong.");
+    }
+  }
 
-    <TouchableOpacity
-      style={styles.redeemButton}
-      onPress={() => console.log(`Redeemed ${deal.title}`)}
-    >
-      <Text style={styles.redeemButtonText}>Redeem</Text>
-    </TouchableOpacity>
-  </View>
-);
+  return (
+    <View style={styles.card}>
+      <Text style={styles.title}>{deal.title}</Text>
+      <Text style={styles.description}>{deal.description}</Text>
+      <Text style={styles.price}>Price: {deal.price} pts</Text>
+
+      {deal.expiresAt !== null && 
+          <Text>
+              Expires on {deal.expiresAt}
+          </Text>
+      }
+
+      <TouchableOpacity
+        style={styles.redeemButton}
+        onPress={() => handleRedeem()}
+      >
+        <Text style={styles.redeemButtonText}>Redeem</Text>
+      </TouchableOpacity>
+    </View>
+  )
+};
 
 export default Shop;
 

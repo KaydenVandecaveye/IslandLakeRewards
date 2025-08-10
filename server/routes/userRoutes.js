@@ -39,6 +39,7 @@ router.post('/create-user', async (req, res) => {
             email,
             userNumber,
             points: 0,
+            items: [],
             createdAt: new Date().toISOString(),
         });
         res.status(200).json({ message: "User created" });
