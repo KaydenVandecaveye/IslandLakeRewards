@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { View, Text, StyleSheet, SafeAreaView, ScrollView } from 'react-native';
 import Inventory from '../ui/Inventory';
 
@@ -6,14 +6,33 @@ type ProfileProps = {
     userData: any; 
 };
 
-// replace with fetch functionallity
-const mockInventory = [
-  { id: 1, name: 'Golf Ball Pack', description: 'Set of 12 balls', quantity: 2 },
-  { id: 2, name: 'Free Round Voucher', description: 'Valid on weekends', quantity: 1 },
-  { id: 3, name: 'Golf Glove', description: 'Size M', quantity: 1 },
-];
+type InventoryItem = {
+  id: number;
+  name: string;
+  description?: string;
+  quantity: number;
+};
 
 const Profile: React.FC<ProfileProps> = ({ userData }) => {
+  // const [inventory, setInventory] = React.useState<InventoryItem[]>([]);
+
+  // useEffect(() => {
+  //   const fetchInventory = async () => {
+  //     try {
+  //       const res = await fetch(`http://localhost:5002/user/get-inventory?uid=${userData.uid}`);
+  //       const data = await res.json();
+
+  //       setInventory(data);
+  //       console.log("Fetched inventory: ", data);
+  //     }
+  //     catch(e) {
+  //       console.error("Failed to fetch inventory", e);
+  //     }
+  //   };
+
+  //   fetchInventory();
+  // }, []);
+
   return (
     <SafeAreaView style={styles.container}>
       <ScrollView contentContainerStyle={styles.content}>
@@ -36,7 +55,7 @@ const Profile: React.FC<ProfileProps> = ({ userData }) => {
 
         <View style={{marginTop: 12}}>
           <Text style={styles.header}>Your Inventory</Text>
-          <Inventory items={mockInventory}/>
+          <Inventory items={userData.items}/>
         </View>
 
       </ScrollView>

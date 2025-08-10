@@ -56,6 +56,13 @@ router.get('/info', verifyAuthToken, async (req,res) => {
     const uid = req.user.uid;
     const userDoc = await db.collection("users").doc(uid).get();
     res.json(userDoc.data());
-})
+});
+
+router.get('/get-inventory', async (req,res) => {
+    console.log("Fetching user inventory...");
+    const uid = req.user.uid;
+    const userDoc = await db.collection("users").doc(uid).get();
+    res.json(userDoc.data().items);
+});
 
 module.exports = router;

@@ -18,8 +18,11 @@ const Inventory: React.FC<InventoryProps> = ({ items }) => {
     return (
       <View style={styles.container}>
         <ScrollView contentContainerStyle={styles.list}>
+
         {items.map((item) => (
           <View key={item.id} style={styles.card}>
+
+            {/* Card Details */}
             <View style={styles.cardContent}>
               <View style={styles.textContainer}>
                 <Text style={styles.name}>{item.name}</Text>
@@ -37,6 +40,7 @@ const Inventory: React.FC<InventoryProps> = ({ items }) => {
             </View>
           </View>
         ))}
+
         </ScrollView>
       </View>
     );

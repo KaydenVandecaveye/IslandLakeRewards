@@ -43,12 +43,10 @@ export default function Main() {
   return (
   
     <View style={styles.container}>
-      {/* Main content */}
 
       {currentTab === 'profile' ? <Profile userData={userData}/> : <Shop userData={userData}/>}
-      
-      {/* Bottom tabs */}
       <View style={styles.tabBar}>
+
         <TouchableOpacity
           style={[styles.tabButton, currentTab === 'profile' && styles.activeTab]}
           onPress={() => setCurrentTab('profile')}
@@ -63,6 +61,7 @@ export default function Main() {
           <Text style={styles.tabText}>Shop</Text>
         </TouchableOpacity>
       </View>
+
     </View>
 
   );
