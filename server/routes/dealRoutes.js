@@ -7,7 +7,7 @@ router.get('/', async (req, res) => {
         const dealsRef = db.collection('deals');
         const snapshot = await dealsRef.get();
 
-        console.log("Deals Snapshot: ", snapshot);
+        // console.log("Deals Snapshot: ", snapshot);
     
         const deals = [];
         snapshot.forEach(doc => {
@@ -29,17 +29,32 @@ router.post('/claim-deal', async (req, res) => {
       return res.status(400).json({ error: 'Missing uid or deal' });
     }
 
-    const userRef = db.collection('users').doc(uid);
+    const dealId = deal.id;
+    console.log("User ", uid, " claiming deal of body: ", deal);
 
-    await userRef.update({
-      items: admin.firestore.FieldValue.arrayUnion(deal)
-    });
+    // get user doc
+    const userRef = db.collection('users').doc(uid);
+    const userDoc = await userRef.get();
+
+    // check if user already has the item
+    let items = userDoc.data().items || [];
+    const existingItemIndex = items.findIndex(item => item.id === dealId);
+
+    // update items array accordingly
+    if (existingItemIndex !== -1) {
+      items[existingItemIndex].quantity += 1;
+    } else {
+      items.push({ ...deal, quantity: 1 });
+    }
+
+    // Save updated items
+    await userRef.update({ items });
 
     res.status(200).json({ message: 'Deal claimed successfully' });
   }
   catch(e) {
-    console.error('Error claiming deal:', err);
-    res.status(500).json({ error: err.message });
+    console.error('Error claiming deal:', e);
+    res.status(500).json({ error: e.message });
   }
 });
 

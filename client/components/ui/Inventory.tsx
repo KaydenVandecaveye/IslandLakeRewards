@@ -6,6 +6,7 @@ type InventoryItem = {
     name: string;
     description?: string;
     quantity: number;
+    title: string;
 };
 
 type InventoryProps = {
@@ -19,12 +20,13 @@ const Inventory: React.FC<InventoryProps> = ({ items }) => {
       <View style={styles.container}>
         <ScrollView contentContainerStyle={styles.list}>
 
-        {items.map((item) => (
+        {items?.map((item) => (
           <View key={item.id} style={styles.card}>
 
             {/* Card Details */}
             <View style={styles.cardContent}>
               <View style={styles.textContainer}>
+                <Text>{item.title}</Text>
                 <Text style={styles.name}>{item.name}</Text>
                 <Text style={styles.desc}>{item.description}</Text>
                 <Text style={styles.qty}>Quantity: {item.quantity}</Text>
