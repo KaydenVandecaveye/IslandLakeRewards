@@ -30,17 +30,31 @@ router.post('/claim-deal', async (req, res) => {
     }
 
     const dealId = deal.id;
+    const price = deal.price;
     console.log("User ", uid, " claiming deal of body: ", deal);
 
     // get user doc
     const userRef = db.collection('users').doc(uid);
     const userDoc = await userRef.get();
 
-    // check if user already has the item
-    let items = userDoc.data().items || [];
-    const existingItemIndex = items.findIndex(item => item.id === dealId);
+    if (!userDoc.exists) {
+      return res.status(404).json({ error: 'User not found' });
+    }
 
-    // update items array accordingly
+    let userData = userDoc.data();
+    let items = userData.items || [];
+    let points = userData.points || 0;
+
+    // check if user has enough points
+    if (points < price) {
+      return res.status(400).json({ error: 'Not enough points to claim this deal' });
+    }
+
+    // Deduct points
+    points -= price;
+    
+    // update items array 
+    const existingItemIndex = items.findIndex(item => item.id === dealId);
     if (existingItemIndex !== -1) {
       items[existingItemIndex].quantity += 1;
     } else {
@@ -48,7 +62,7 @@ router.post('/claim-deal', async (req, res) => {
     }
 
     // Save updated items
-    await userRef.update({ items });
+    await userRef.update({ points: points, items });
 
     res.status(200).json({ message: 'Deal claimed successfully' });
   }
