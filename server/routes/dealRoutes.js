@@ -72,4 +72,43 @@ router.post('/claim-deal', async (req, res) => {
   }
 });
 
+router.post('/redeem-item', async (req,res) => {
+  try {
+    const { uid, itemId } = req.body;
+
+    if (!uid || !itemId) {
+      return res.status(400).json({ error: 'Missing uid or item' });
+    }
+
+    console.log("User ", uid, " redeeming item with ID: ", itemId);
+    
+    // get user info
+    const userRef = db.collection('users').doc(uid);
+    const userDoc = await userRef.get();
+    let items = userDoc.data().items || [];
+
+    const existingItemIndex = items.findIndex(item => item.id === itemId);
+
+    if (existingItemIndex === -1) {
+      return res.status(400).json({ error: 'Item not found in inventory' });
+    }
+
+    if (items[existingItemIndex].quantity > 1) {
+      items[existingItemIndex].quantity -= 1;
+    } else {
+      items.splice(existingItemIndex, 1);
+    }
+
+    await userRef.update({ items });
+
+    console.log("Item redeemed successfully.");
+
+    res.status(200).json({ message: 'Item redeemed successfully', items });
+  }
+  catch(e) {
+    console.error('Error redeeming item:', e);
+    res.status(500).json({ error: e.message });
+  }
+})
+
 module.exports = router;

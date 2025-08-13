@@ -55,7 +55,7 @@ const Profile: React.FC<ProfileProps> = ({ userData }) => {
 
         <View style={{marginTop: 12}}>
           <Text style={styles.header}>Inventory</Text>
-          <Inventory items={userData.items}/>
+          <Inventory items={userData.items} uid = {userData.uid} />
         </View>
 
       </ScrollView>

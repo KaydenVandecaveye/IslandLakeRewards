@@ -69,6 +69,7 @@ type DealCardProps = {
 }
 
 const DealCard: React.FC<DealCardProps> = ({ deal, uid }) => {
+
   const handleRedeem = async () => {
     try {
       const res = await fetch('http://localhost:5002/deal/claim-deal', {
