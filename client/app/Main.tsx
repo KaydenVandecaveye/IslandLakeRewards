@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, Alert, ActivityIndicator } from 'react-native';
 import Profile from "../components/tabs/Profile";
 import Shop from "../components/tabs/Shop";
-import { auth, db } from '@/config/firebase';
+import { auth, db } from '../config/firebase';
 import { doc, onSnapshot } from "firebase/firestore";
 import { getIdToken } from 'firebase/auth';
 
