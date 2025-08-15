@@ -1,5 +1,9 @@
 # React Native app in /client
 
+# builds
+/client/ios
+/client/android
+
 # dependencies
 /client/node_modules/
 /server/node_modules/

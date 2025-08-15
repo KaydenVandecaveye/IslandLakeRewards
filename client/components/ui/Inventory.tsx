@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { View, Text, StyleSheet, ScrollView , TouchableOpacity, Modal, Button} from 'react-native';
+import { Ionicons } from "@expo/vector-icons";
 
 type InventoryItem = {
     id: number;
@@ -107,11 +108,52 @@ const Inventory: React.FC<InventoryProps> = ({ items, uid }) => {
               backgroundColor: "rgba(0,0,0,0.3)",
             }}
           >
-          <View style={{ backgroundColor: "white", padding: 30, borderRadius: 10 }}>
-            <Text>Item: {redeemedItem?.title}</Text>
-            <Text>Redeemed At: {redeemedItem?.redeemedAt}</Text>
-            <Button title="Close" onPress={() => setRedeemedItem(null)} />
-          </View>
+            
+            <View
+              style={{
+                backgroundColor: "white",
+                padding: 20,
+                borderRadius: 12,
+                width: "85%",
+                shadowColor: "#000",
+                shadowOpacity: 0.1,
+                shadowRadius: 6,
+                shadowOffset: { width: 0, height: 3 },
+                elevation: 5,
+                position: "relative",
+              }}
+            >
+              {/* Close Button */}
+              <TouchableOpacity
+                onPress={() => setRedeemedItem(null)}
+                style={{
+                  position: "absolute",
+                  top: 5,
+                  right: 5,
+                  padding: 5,
+                  zIndex: 500
+                }}
+              >
+                <Ionicons name="close" size={24} color="#333" />
+              </TouchableOpacity>
+
+              {/* Title */}
+              <Text style={{ fontSize: 20, fontWeight: "bold", marginBottom: 10 }}>
+                Redeemed Deal
+              </Text>
+
+              {/* Item Info */}
+              <Text style={{ fontSize: 16, marginBottom: 4 }}>
+                <Text style={{ fontWeight: "bold" }}>Item:</Text> {redeemedItem?.title}
+              </Text>
+              <Text style={{ fontSize: 16, marginBottom: 4 }}>
+                <Text style={{ fontWeight: "bold" }}>Description:</Text> {redeemedItem?.description}
+              </Text>
+              <Text style={{ fontSize: 16, color: "#666" }}>
+                <Text style={{ fontWeight: "bold" }}>Redeemed At:</Text>{" "}
+                {redeemedItem?.redeemedAt}
+              </Text>
+            </View>
 
           </View>
         </Modal>

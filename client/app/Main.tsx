@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { View, Text, StyleSheet, TouchableOpacity, Alert } from 'react-native';
+import { View, Text, StyleSheet, TouchableOpacity, Alert, ActivityIndicator } from 'react-native';
 import Profile from "../components/tabs/Profile";
 import Shop from "../components/tabs/Shop";
 import { auth, db } from '@/config/firebase';
@@ -38,7 +38,13 @@ export default function Main() {
 
   }, [user]);
 
-  if (loading) return <Text>Loading...</Text>;
+  if (loading) {
+      return (
+        <View style={{ flex: 1, justifyContent: "center", alignItems: "center" }}>
+          <ActivityIndicator size="large" color="#0000ff" />
+        </View>
+      );
+    }
 
   return (
   

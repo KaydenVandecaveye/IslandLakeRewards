@@ -5,6 +5,7 @@ import {
   StyleSheet,
   ScrollView,
   TouchableOpacity,
+  ActivityIndicator
 } from 'react-native';
 
 type ShopProps = {
@@ -33,7 +34,13 @@ const Shop: React.FC<ShopProps> = ({ userData }) => {
         fetchDeals();
     }, []);
 
-    if (loading) return <Text>Loading...</Text>;
+    if (loading) {
+      return (
+        <View style={{ flex: 1, justifyContent: "center", alignItems: "center" }}>
+          <ActivityIndicator size="large" color="#0000ff" />
+        </View>
+      );
+    }
 
     return (
         <View style={styles.main}>

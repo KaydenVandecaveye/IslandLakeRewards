@@ -28,6 +28,11 @@ export default function SignUp() {
 
       const data = await res.json();
       console.log("Server response:", data);
+
+      if (res.ok) {
+        Alert.alert("Account created!");
+        router.push('/');
+      }
     } catch (error) {
       console.error(error);
     }
