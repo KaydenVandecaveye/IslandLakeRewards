@@ -4,6 +4,7 @@ import { useState } from "react";
 import { auth, db } from '../config/firebase';
 import { createUserWithEmailAndPassword } from "firebase/auth";
 import { doc, setDoc } from "firebase/firestore";
+import { API_BASE_URL } from "../api.config";
 
 export default function SignUp() {
   const router = useRouter();
@@ -17,7 +18,7 @@ export default function SignUp() {
       const user = userCredential.user;
 
       console.log("Creating profile for uid: ", user.uid);
-      const res = await fetch("http://localhost:5002/user/create-user", {
+      const res = await fetch(`${API_BASE_URL}/user/create-user`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

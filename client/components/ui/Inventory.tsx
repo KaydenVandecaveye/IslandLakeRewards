@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { View, Text, StyleSheet, ScrollView , TouchableOpacity, Modal, Button} from 'react-native';
 import { Ionicons } from "@expo/vector-icons";
+import { API_BASE_URL } from "../../api.config";
 
 type InventoryItem = {
     id: number;
@@ -36,7 +37,7 @@ const Inventory: React.FC<InventoryProps> = ({ items, uid }) => {
 
       try {
 
-        const res = await fetch('http://localhost:5002/deal/redeem-item', {
+        const res = await fetch(`${API_BASE_URL}/deal/redeem-item`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ uid: uid, itemId: item.id })

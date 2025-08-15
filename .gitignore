@@ -1,5 +1,3 @@
-# React Native app in /client
-
 # builds
 /client/ios
 /client/android
@@ -46,5 +44,3 @@
 # typescript
 /client/*.tsbuildinfo
 
-# env
-/client/env

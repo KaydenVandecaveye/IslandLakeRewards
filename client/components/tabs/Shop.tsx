@@ -7,6 +7,7 @@ import {
   TouchableOpacity,
   ActivityIndicator
 } from 'react-native';
+import { API_BASE_URL } from "../../api.config";
 
 type ShopProps = {
     userData: any; 
@@ -20,16 +21,21 @@ const Shop: React.FC<ShopProps> = ({ userData }) => {
 
     useEffect(() => {
         const fetchDeals = async () => {
+          console.log('Testing API call to:', `${API_BASE_URL}/deal`);
             try {
-                const res = await fetch('http://localhost:5002/deal');
+                const res = await fetch(`${API_BASE_URL}/deal`);
                 const data = await res.json();
                 console.log("Fetched deals data: ", data);
                 setDeals(data);
                 setLoading(false);
+
+                console.log('Response status:', res.status);
+                console.log('Response headers:', res.headers);
             }
             catch(e) {
                 console.error("Error fetching deals: ", e);
             }
+            
         };
         fetchDeals();
     }, []);
@@ -79,7 +85,8 @@ const DealCard: React.FC<DealCardProps> = ({ deal, uid }) => {
 
   const handleRedeem = async () => {
     try {
-      const res = await fetch('http://localhost:5002/deal/claim-deal', {
+      
+      const res = await fetch(`${API_BASE_URL}/deal/claim-deal`, {
         method: 'POST',
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ uid, deal }),
