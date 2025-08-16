@@ -43,7 +43,7 @@ const Shop: React.FC<ShopProps> = ({ userData }) => {
     if (loading) {
       return (
         <View style={{ flex: 1, justifyContent: "center", alignItems: "center" }}>
-          <ActivityIndicator size="large" color="#0000ff" />
+          <ActivityIndicator size="large" color="#1e90ff" />
         </View>
       );
     }

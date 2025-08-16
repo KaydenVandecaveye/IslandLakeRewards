@@ -40,7 +40,9 @@
 
 # local env files
 /client/.env*.local
+/client/.env
 
 # typescript
 /client/*.tsbuildinfo
 
+.vercel
