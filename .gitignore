@@ -12,10 +12,6 @@
 /client/web-build/
 /client/expo-env.d.ts
 
-# config
-/client/app-example/
-/server/config/
-
 
 # Native
 /client/.kotlin/
@@ -41,6 +37,7 @@
 # local env files
 /client/.env*.local
 /client/.env
+/server/.env
 
 # typescript
 /client/*.tsbuildinfo
