@@ -12,6 +12,8 @@
 /client/web-build/
 /client/expo-env.d.ts
 
+# config
+/server/config/serviceAccountKey.json
 
 # Native
 /client/.kotlin/
@@ -42,4 +44,5 @@
 # typescript
 /client/*.tsbuildinfo
 
+# vercel
 .vercel
