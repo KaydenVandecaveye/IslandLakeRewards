@@ -1,10 +1,33 @@
-import React from "react";
-import { View, Text, StyleSheet, SafeAreaView, TouchableOpacity, Pressable } from "react-native";
+import React, { useState } from "react";
+import { 
+    View, 
+    Text, 
+    StyleSheet, 
+    SafeAreaView, 
+    TouchableOpacity, 
+    Pressable, 
+    Modal, 
+} from "react-native";
 import { useRouter } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
+import { auth } from "@/config/firebase";
+import { signOut } from "firebase/auth";
 
 export default function Settings() {
   const router = useRouter();
+  const [modalVisible, setModalVisible] = useState(false);
+
+  const handleLogOut = async () => {
+    console.log("Attempting to log out user...")
+    try {
+        await signOut(auth);
+        console.log("User logged out succesfully!");
+        router.replace("/");
+    }
+    catch(e) {
+        console.error("Error logging out: ", e);
+    }
+  }
 
   return (
     <SafeAreaView style={styles.container}>
@@ -17,19 +40,47 @@ export default function Settings() {
             <Text style={styles.headerText}>Settings</Text>
         </View>
 
-        {/* Mock Content */}
+        {/* Settings Content */}
         <View style={styles.content}>
             <Pressable style={styles.optionBox} onPress={() => console.log("Profile tapped")}>
                 <Text style={styles.optionText}>Profile Information</Text>
                 <Ionicons name="person-outline" size={20} color="#555" />
             </Pressable>
 
-            <Pressable style={styles.optionBox} onPress={() => console.log("Log Out tapped")}>
+            <Pressable style={styles.optionBox} onPress={() => setModalVisible(true)}>
                 <Text style={styles.optionText}>Log Out</Text>
                 <Ionicons name="log-out-outline" size={20} color="#555" />
             </Pressable>
         </View>
 
+        {/* Logout Confirmation Modal */}
+        <Modal
+            transparent={true}
+            visible={modalVisible}
+            animationType="fade"
+            onRequestClose={() => setModalVisible(false)}
+        >
+            <View style={styles.modalBackground}>
+                <View style={styles.modalContainer}>
+                    <Text style={styles.modalText}>Are you sure you want to log out?</Text>
+                    <View style={styles.modalButtons}>
+                    <TouchableOpacity
+                        style={[styles.modalButton, { backgroundColor: "#ccc" }]}
+                        onPress={() => setModalVisible(false)}
+                    >
+                        <Text>Cancel</Text>
+                    </TouchableOpacity>
+
+                    <TouchableOpacity
+                        style={[styles.modalButton, { backgroundColor: "#f55" }]}
+                        onPress={handleLogOut}
+                    >
+                        <Text style={{ color: "#fff" }}>Log Out</Text>
+                    </TouchableOpacity>
+                    </View>
+                </View>
+            </View>
+        </Modal>
 
     </SafeAreaView>
   );
@@ -66,10 +117,8 @@ const styles = StyleSheet.create({
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.1,
     shadowRadius: 4,
-    elevation: 2, // for Android shadow
-
-    flexDirection: "row",        // <-- row for text + icon
-    justifyContent: "space-between", // <-- text left, icon right
+    flexDirection: "row",       
+    justifyContent: "space-between",
     alignItems: "center",
   },
   optionText: {
@@ -86,5 +135,26 @@ const styles = StyleSheet.create({
   backButtonText: {
     fontSize: 16,
     color: "#3c847e",
+  },
+  modalBackground: {
+    flex: 1,
+    backgroundColor: "rgba(0,0,0,0.5)",
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  modalContainer: {
+    backgroundColor: "#fff",
+    padding: 25,
+    borderRadius: 10,
+    width: "80%",
+  },
+  modalText: { fontSize: 16, marginBottom: 20, textAlign: "center" },
+  modalButtons: { flexDirection: "row", justifyContent: "space-between" },
+  modalButton: {
+    flex: 1,
+    padding: 12,
+    borderRadius: 8,
+    alignItems: "center",
+    marginHorizontal: 5,
   },
 });
