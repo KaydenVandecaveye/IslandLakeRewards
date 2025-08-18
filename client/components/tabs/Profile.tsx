@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from 'react';
-import { View, Text, StyleSheet, SafeAreaView, ScrollView } from 'react-native';
+import { View, Text, StyleSheet, SafeAreaView, ScrollView, Pressable } from 'react-native';
 import Inventory from '../ui/Inventory';
+import { Ionicons } from '@expo/vector-icons';
+import { useRouter } from 'expo-router';
 
 type ProfileProps = {
     userData: any; 
@@ -14,6 +16,7 @@ type InventoryItem = {
 };
 
 const Profile: React.FC<ProfileProps> = ({ userData }) => {
+  const router = useRouter();
   // const [inventory, setInventory] = React.useState<InventoryItem[]>([]);
 
   // useEffect(() => {
@@ -36,6 +39,13 @@ const Profile: React.FC<ProfileProps> = ({ userData }) => {
   return (
     <SafeAreaView style={styles.container}>
       <ScrollView contentContainerStyle={styles.content}>
+        
+        <Pressable style={{top:5, right:25, position:'absolute'}}
+        onPress={() => router.push("/Settings")}
+        >
+          <Ionicons name='settings' size={30} color='black'/>
+        </Pressable>
+
         <Text style={styles.header}>Profile</Text>
 
         <View style={styles.section}>
