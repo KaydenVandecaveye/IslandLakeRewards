@@ -90,7 +90,7 @@ const styles = StyleSheet.create({
   },
   backButtonText: {
     fontSize: 16,
-    color: "#1e90ff",
+    color: "#3c847e",
   },
   formContainer: {
     flex: 1,
@@ -101,7 +101,7 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 32,
     fontWeight: "bold",
-    color: "#1e90ff",
+    color: "#3c847e",
     marginBottom: 10,
     textAlign: "center",
   },
@@ -122,7 +122,7 @@ const styles = StyleSheet.create({
     fontSize: 16,
   },
   button: {
-    backgroundColor: "#1e90ff",
+    backgroundColor: "#3c847e",
     paddingVertical: 12,
     paddingHorizontal: 30,
     borderRadius: 8,

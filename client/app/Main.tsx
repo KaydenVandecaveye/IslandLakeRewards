@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { View, Text, StyleSheet, TouchableOpacity, Alert, ActivityIndicator } from 'react-native';
+import { View, Text, StyleSheet, TouchableOpacity, Alert, ActivityIndicator, Image } from 'react-native';
 import Profile from "../components/tabs/Profile";
 import Shop from "../components/tabs/Shop";
 import { auth, db } from '../config/firebase';
@@ -99,7 +99,7 @@ const styles = StyleSheet.create({
     backgroundColor: 'white',
   },
   activeTab: {
-    backgroundColor: '#4A90E2',
+    backgroundColor: '#3c847e',
   },
   tabText: {
     color: 'black',

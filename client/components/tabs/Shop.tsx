@@ -182,7 +182,7 @@ const styles = StyleSheet.create({
     fontWeight: '500',
   },
   redeemButton: {
-    backgroundColor: '#4A90E2',
+    backgroundColor: '#3c847e',
     paddingVertical: 10,
     borderRadius: 8,
     alignItems: 'center',

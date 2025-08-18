@@ -1,4 +1,4 @@
-import { View, Text, TextInput, TouchableOpacity, StyleSheet, Alert } from 'react-native';
+import { View, Text, TextInput, TouchableOpacity, StyleSheet, Alert, Image } from 'react-native';
 import { useState } from 'react';
 import { useRouter } from "expo-router";
 import { auth } from '../config/firebase';
@@ -24,6 +24,11 @@ export default function HomeScreen() {
 
   return (
     <View style={styles.container}>
+      <Image 
+      source={require("../assets/images/islandlakelogo.png")}
+      style={{width:"70%", height: "30%", borderRadius: 15, marginBottom: '5%'}}
+      />
+
       <Text style={styles.title}>Island Lake Rewards</Text>
 
       <TextInput
@@ -70,7 +75,7 @@ const styles = StyleSheet.create({
     color: '#000',
   },
   button: {
-    backgroundColor: '#1e90ff',
+    backgroundColor: '#3c847e',
     padding: 14,
     borderRadius: 8,
     width: '100%',
@@ -78,5 +83,5 @@ const styles = StyleSheet.create({
     marginBottom: 16,
   },
   buttonText: { color: '#fff', fontSize: 16, fontWeight: 'bold' },
-  link: { color: '#1e90ff', fontSize: 14 },
+  link: { color: '#3c847e', fontSize: 14 },
 });
