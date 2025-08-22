@@ -12,6 +12,7 @@ export default function Main() {
   const [loading, setLoading] = useState(true);
   const user = auth.currentUser;
 
+  // fetch user data and listen for future changes to users doc
   useEffect(() => {
     if (!user) {
       Alert.alert("No user is signed in.");
@@ -19,7 +20,6 @@ export default function Main() {
     }
 
     const userDocRef = doc(db, "users", user.uid);
-
     const unsubscribe = onSnapshot(userDocRef, (docSnap) => {
       if (docSnap.exists()) {
         console.log("User Data: ", docSnap.data());

@@ -79,8 +79,9 @@ export default function SignUp() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#f2f2f2",
     paddingHorizontal: 20,
+    backgroundColor: 'white',
+    paddingBottom: "20%"
   },
   backButton: {
     position: "absolute",
@@ -102,37 +103,36 @@ const styles = StyleSheet.create({
     fontSize: 32,
     fontWeight: "bold",
     color: "#3c847e",
-    marginBottom: 10,
+    marginBottom: 24,
     textAlign: "center",
   },
   subtitle: {
     fontSize: 16,
     color: "#666",
-    marginBottom: 30,
+    marginBottom: 24,
     textAlign: "center",
   },
   input: {
-    width: "100%",
+    width: '100%',
     padding: 12,
+    borderColor: '#ccc',
     borderWidth: 1,
-    borderColor: "#ccc",
     borderRadius: 8,
-    marginBottom: 15,
-    backgroundColor: "#fff",
+    marginBottom: 16,
     fontSize: 16,
+    color: '#000',
   },
   button: {
-    backgroundColor: "#3c847e",
-    paddingVertical: 12,
-    paddingHorizontal: 30,
+    backgroundColor: '#3c847e',
+    padding: 14,
     borderRadius: 8,
-    marginTop: 10,
-    alignItems: "center",
-    width: "100%",
+    width: '100%',
+    alignItems: 'center',
+    marginBottom: 16,
   },
   buttonText: {
     color: "#fff",
     fontSize: 16,
-    fontWeight: "600",
+    fontWeight: 'bold'
   },
 });
