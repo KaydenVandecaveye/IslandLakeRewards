@@ -1,14 +1,47 @@
-import { View, Text, TextInput, TouchableOpacity, StyleSheet, Alert, Image } from 'react-native';
-import { useState } from 'react';
+import { View, Text, TextInput, TouchableOpacity, StyleSheet, Alert, Image, ActivityIndicator } from 'react-native';
+import { useEffect, useState } from 'react';
 import { useRouter } from "expo-router";
 import { auth } from '../config/firebase';
 import { signInWithEmailAndPassword } from 'firebase/auth';
+import { onAuthStateChanged } from 'firebase/auth';
+import { User } from 'firebase/auth';
 
 // Login Screen
 export default function HomeScreen() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [user, setUser] = useState<User | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
   const router = useRouter();
+
+  useEffect(() => {
+    console.log('Setting up auth listener...');
+    
+    const unsubscribe = onAuthStateChanged(auth, (user) => {
+      console.log('Auth state changed on app start:', user ? `User: ${user.email}` : 'No user found');
+      setUser(user);
+      setIsLoading(false);
+      
+      if (user) {
+        console.log('User found, navigating to Main');
+        router.replace('/Main');
+      } else {
+        console.log('No user, staying on login screen');
+      }
+    });
+    
+    return () => unsubscribe();
+  }, []);
+
+  useEffect(() => {
+    if (user && !isLoading) {
+      console.log('User detected, navigating to Main:', user.email);
+      router.replace('/Main');
+    } else {
+      console.log('No user or still loading:', { user: !!user, isLoading });
+    }
+  }, [user, isLoading]);
+
 
   const handleLogin = async () => {
     try {
@@ -21,6 +54,14 @@ export default function HomeScreen() {
       Alert.alert("Login failed");
     }
   };
+
+  if (isLoading) {
+      return (
+        <View style={{ flex: 1, justifyContent: "center", alignItems: "center" }}>
+          <ActivityIndicator size="large" color="#3c847e" />
+        </View>
+      );
+  }
 
   return (
     <View style={styles.container}>
