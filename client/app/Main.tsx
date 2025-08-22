@@ -4,7 +4,7 @@ import Profile from "../components/tabs/Profile";
 import Shop from "../components/tabs/Shop";
 import { auth, db } from '../config/firebase';
 import { doc, onSnapshot } from "firebase/firestore";
-import { getIdToken } from 'firebase/auth';
+import { Ionicons } from '@expo/vector-icons';
 
 export default function Main() {
   const [currentTab, setCurrentTab] = useState<'profile' | 'shop'>('profile');
@@ -54,17 +54,25 @@ export default function Main() {
       <View style={styles.tabBar}>
 
         <TouchableOpacity
-          style={[styles.tabButton, currentTab === 'profile' && styles.activeTab]}
+          style={styles.tabButton}
           onPress={() => setCurrentTab('profile')}
         >
-          <Text style={styles.tabText}>Profile</Text>
+          <Ionicons
+            name="person-outline"
+            size={28}
+            color={currentTab === "profile" ? "#3c847e" : "#999"}
+          />
         </TouchableOpacity>
 
         <TouchableOpacity
-          style={[styles.tabButton, currentTab === 'shop' && styles.activeTab]}
+          style={styles.tabButton}
           onPress={() => setCurrentTab('shop')}
         >
-          <Text style={styles.tabText}>Shop</Text>
+          <Ionicons
+            name="cart-outline"
+            size={28}
+            color={currentTab === "shop" ? "#3c847e" : "#999"}
+          />
         </TouchableOpacity>
       </View>
 
