@@ -22,8 +22,10 @@ export default function Main() {
 
     const userDocRef = doc(db, "users", user.uid);
     const unsubscribe = onSnapshot(userDocRef, (docSnap) => {
-      if (docSnap.exists()) {
+    if (docSnap.exists()) {
         console.log("User Data: ", docSnap.data());
+        
+        // set userData context (only place where useUser should be used instead of useStrictUser)
         setUserData(docSnap.data() as UserData);
       } else {
         Alert.alert("Error", "User data does not exist");
@@ -85,7 +87,7 @@ export default function Main() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    justifyContent: 'space-between',  // Push content and tab bar apart
+    justifyContent: 'space-between',
     paddingTop: 50,
     backgroundColor: '#F8F9FB'
   },

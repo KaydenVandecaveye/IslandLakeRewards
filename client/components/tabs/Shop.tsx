@@ -10,8 +10,14 @@ import {
 import { API_BASE_URL } from "../../api.config";
 import { useStrictUser } from '@/UserContext';
 
-type ShopProps = {
-    userData: any; 
+// deal type
+type Deal = {
+  id: string;
+  title: string;
+  description: string;
+  price: number;
+  expiresAt: any;
+  type: 'permanent' | 'limited';
 };
 
 const Shop = () => {
@@ -52,31 +58,26 @@ const Shop = () => {
 
     return (
         <View style={styles.main}>
+          
             <Text style={styles.header}>Shop</Text>
+
             <ScrollView contentContainerStyle={styles.list}>
+
                 <Text style={styles.sectionTitle}>⏰ Limited-Time Deals</Text>
                 {limitedTimeDeals.map((deal) => (
-                <DealCard key={deal.id} deal={deal} uid={userData.uid}/>
+                  <DealCard key={deal.id} deal={deal} uid={userData.uid}/>
                 ))}
 
                 <Text style={styles.sectionTitle}>🏷️ Permanent Deals</Text>
                 {permanentDeals.map((deal) => (
-                <DealCard key={deal.id} deal={deal} uid={userData.uid}/>
+                  <DealCard key={deal.id} deal={deal} uid={userData.uid}/>
                 ))}
+
             </ScrollView>
         </View>
     );
-  }
+}
 
-// deal type
-type Deal = {
-  id: string;
-  title: string;
-  description: string;
-  price: number;
-  expiresAt: any;
-  type: 'permanent' | 'limited';
-};
 
 type DealCardProps = {
   deal: Deal;

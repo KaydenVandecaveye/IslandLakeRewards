@@ -109,7 +109,7 @@ const Inventory: React.FC<InventoryProps> = ({ items, uid }) => {
               backgroundColor: "rgba(0,0,0,0.3)",
             }}
           >
-            
+
             <View
               style={{
                 backgroundColor: "white",
@@ -124,7 +124,7 @@ const Inventory: React.FC<InventoryProps> = ({ items, uid }) => {
                 position: "relative",
               }}
             >
-              {/* Close Button */}
+
               <TouchableOpacity
                 onPress={() => setRedeemedItem(null)}
                 style={{
@@ -138,12 +138,10 @@ const Inventory: React.FC<InventoryProps> = ({ items, uid }) => {
                 <Ionicons name="close" size={24} color="#333" />
               </TouchableOpacity>
 
-              {/* Title */}
               <Text style={{ fontSize: 20, fontWeight: "bold", marginBottom: 10 }}>
                 Redeemed Deal
               </Text>
 
-              {/* Item Info */}
               <Text style={{ fontSize: 16, marginBottom: 4 }}>
                 <Text style={{ fontWeight: "bold" }}>Item:</Text> {redeemedItem?.title}
               </Text>
@@ -154,6 +152,7 @@ const Inventory: React.FC<InventoryProps> = ({ items, uid }) => {
                 <Text style={{ fontWeight: "bold" }}>Redeemed At:</Text>{" "}
                 {redeemedItem?.redeemedAt}
               </Text>
+              
             </View>
 
           </View>

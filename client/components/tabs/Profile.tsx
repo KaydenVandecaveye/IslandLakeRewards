@@ -5,16 +5,6 @@ import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { useStrictUser } from '@/UserContext';
 
-type ProfileProps = {
-    userData: any; 
-};
-
-type InventoryItem = {
-  id: number;
-  name: string;
-  description?: string;
-  quantity: number;
-};
 
 const Profile = () => {
   const router = useRouter();
@@ -24,14 +14,14 @@ const Profile = () => {
     <SafeAreaView style={styles.container}>
       <ScrollView contentContainerStyle={styles.content}>
         
+        {/* Settings icon */}
         <Pressable style={{top:5, right:25, position:'absolute'}}
-        onPress={() => router.push("/Settings")}
+          onPress={() => router.push("/Settings")}
         >
           <Ionicons name='settings' size={30} color='black'/>
         </Pressable>
 
         <Text style={styles.header}>Profile</Text>
-
         <View style={styles.section}>
           <Text style={styles.label}>Email</Text>
           <Text style={styles.value}>{userData?.email || 'N/A'}</Text>

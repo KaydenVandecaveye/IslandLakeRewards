@@ -42,10 +42,6 @@ export default function Settings() {
 
         {/* Settings Content */}
         <View style={styles.content}>
-            <Pressable style={styles.optionBox} onPress={() => router.push('/settings/ProfileInfo')}>
-                <Text style={styles.optionText}>Profile Information</Text>
-                <Ionicons name="person-outline" size={20} color="#555" />
-            </Pressable>
 
             <Pressable style={styles.optionBox} onPress={() => setModalVisible(true)}>
                 <Text style={styles.optionText}>Log Out</Text>
