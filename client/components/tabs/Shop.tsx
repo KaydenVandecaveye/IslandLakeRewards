@@ -8,16 +8,18 @@ import {
   ActivityIndicator
 } from 'react-native';
 import { API_BASE_URL } from "../../api.config";
+import { useStrictUser } from '@/UserContext';
 
 type ShopProps = {
     userData: any; 
 };
 
-const Shop: React.FC<ShopProps> = ({ userData }) => {
+const Shop = () => {
     const [deals, setDeals] = useState<Deal[]>([]);
     const [loading, setLoading] = useState(true);
     const limitedTimeDeals = deals.filter(deal => deal.type === 'limited');
     const permanentDeals = deals.filter(deal => deal.type === 'permanent');
+    const { userData } = useStrictUser();
 
     useEffect(() => {
         const fetchDeals = async () => {

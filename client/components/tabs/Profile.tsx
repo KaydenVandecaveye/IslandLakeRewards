@@ -3,6 +3,7 @@ import { View, Text, StyleSheet, SafeAreaView, ScrollView, Pressable } from 'rea
 import Inventory from '../ui/Inventory';
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
+import { useStrictUser } from '@/UserContext';
 
 type ProfileProps = {
     userData: any; 
@@ -15,26 +16,9 @@ type InventoryItem = {
   quantity: number;
 };
 
-const Profile: React.FC<ProfileProps> = ({ userData }) => {
+const Profile = () => {
   const router = useRouter();
-  // const [inventory, setInventory] = React.useState<InventoryItem[]>([]);
-
-  // useEffect(() => {
-  //   const fetchInventory = async () => {
-  //     try {
-  //       const res = await fetch(`http://localhost:5002/user/get-inventory?uid=${userData.uid}`);
-  //       const data = await res.json();
-
-  //       setInventory(data);
-  //       console.log("Fetched inventory: ", data);
-  //     }
-  //     catch(e) {
-  //       console.error("Failed to fetch inventory", e);
-  //     }
-  //   };
-
-  //   fetchInventory();
-  // }, []);
+  const { userData } = useStrictUser();
 
   return (
     <SafeAreaView style={styles.container}>

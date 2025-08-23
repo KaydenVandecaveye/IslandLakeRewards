@@ -10,11 +10,12 @@ import {
 } from 'react-native';
 import { useRouter } from "expo-router";
 import { auth, db } from '../../config/firebase';
+import { useUser } from '@/UserContext';
 
 export default function ProfileInfo() {
     const router = useRouter();
     const user = auth.currentUser;
-    const [userData, setUserData] = useState<any>(null);
+    const { userData, setUserData } = useUser();
 
     return (
         <ScrollView style={styles.container}>
@@ -28,7 +29,7 @@ export default function ProfileInfo() {
                 <Text style={styles.avatarText}>SJ</Text>
                 </View>
                 <Text style={styles.name}>Sarah Johnson</Text>
-                <Text style={styles.email}>sarah.johnson@email.com</Text>
+                <Text style={styles.email}>{userData?.email}</Text>
             </View>
 
             {/* Form Fields */}
@@ -46,11 +47,6 @@ export default function ProfileInfo() {
                 <View style={styles.field}>
                     <Text style={styles.label}>Email</Text>
                     <TextInput style={styles.input} value="sarah.johnson@email.com" />
-                </View>
-
-                <View style={styles.field}>
-                    <Text style={styles.label}>Phone</Text>
-                    <TextInput style={styles.input} value="+1 555 123 4567" />
                 </View>
 
                 <TouchableOpacity style={styles.saveButton}>

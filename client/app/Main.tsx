@@ -5,10 +5,11 @@ import Shop from "../components/tabs/Shop";
 import { auth, db } from '../config/firebase';
 import { doc, onSnapshot } from "firebase/firestore";
 import { Ionicons } from '@expo/vector-icons';
+import { UserData, useUser } from '@/UserContext';
 
 export default function Main() {
   const [currentTab, setCurrentTab] = useState<'profile' | 'shop'>('profile');
-  const [userData, setUserData] = useState<any>(null);
+  const {userData, setUserData} = useUser();
   const [loading, setLoading] = useState(true);
   const user = auth.currentUser;
 
@@ -23,7 +24,7 @@ export default function Main() {
     const unsubscribe = onSnapshot(userDocRef, (docSnap) => {
       if (docSnap.exists()) {
         console.log("User Data: ", docSnap.data());
-        setUserData(docSnap.data());
+        setUserData(docSnap.data() as UserData);
       } else {
         Alert.alert("Error", "User data does not exist");
       }
@@ -50,7 +51,7 @@ export default function Main() {
   
     <View style={styles.container}>
 
-      {currentTab === 'profile' ? <Profile userData={userData}/> : <Shop userData={userData}/>}
+      {currentTab === 'profile' ? <Profile /> : <Shop />}
       <View style={styles.tabBar}>
 
         <TouchableOpacity
