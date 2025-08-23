@@ -8,7 +8,7 @@ export default {
     slug: "IslandLakeRewards",
     version: "1.0.0",
     orientation: "portrait",
-    icon: "./assets/images/icon.png",
+    icon: "./assets/images/islandlakelogo.png",
     scheme: "islandlakerewards",
     userInterfaceStyle: "automatic",
     newArchEnabled: true,
