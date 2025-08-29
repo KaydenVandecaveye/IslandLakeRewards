@@ -1,5 +1,5 @@
+require('dotenv').config();
 const admin = require("firebase-admin");
-
 let serviceAccount;
 
 console.log("NODE_ENV from .env: ", process.env.NODE_ENV);

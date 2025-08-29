@@ -18,6 +18,8 @@ type Deal = {
   price: number;
   expiresAt: any;
   type: 'permanent' | 'limited';
+  oneTimeUse: boolean;
+  redeemedBy: string[];
 };
 
 const Shop = () => {
@@ -64,11 +66,29 @@ const Shop = () => {
             <ScrollView contentContainerStyle={styles.list}>
 
                 <Text style={styles.sectionTitle}>⏰ Limited-Time Deals</Text>
+                {
+                  limitedTimeDeals.length == 0 && (
+                    <View style={styles.emptyContainer}>
+                      <Text style={styles.emptyText}>
+                        Nothing here
+                      </Text>
+                    </View>
+                  )
+                }
                 {limitedTimeDeals.map((deal) => (
                   <DealCard key={deal.id} deal={deal} uid={userData.uid}/>
                 ))}
 
                 <Text style={styles.sectionTitle}>🏷️ Permanent Deals</Text>
+                {
+                  permanentDeals.length == 0 && (
+                    <View style={styles.emptyContainer}>
+                      <Text style={styles.emptyText}>
+                        Nothing here
+                      </Text>
+                    </View>
+                  )
+                }
                 {permanentDeals.map((deal) => (
                   <DealCard key={deal.id} deal={deal} uid={userData.uid}/>
                 ))}
@@ -114,6 +134,12 @@ const DealCard: React.FC<DealCardProps> = ({ deal, uid }) => {
       <Text style={styles.title}>{deal.title}</Text>
       <Text style={styles.description}>{deal.description}</Text>
       <Text style={styles.price}>Price: {deal.price} pts</Text>
+      {deal.oneTimeUse && (
+        <Text style={{ color: 'red', fontWeight: '600' }}>
+          🔒 One-time use only
+        </Text>
+      )}
+
 
       {deal.expiresAt !== null && 
           <Text>
@@ -196,5 +222,16 @@ const styles = StyleSheet.create({
     color: '#fff',
     fontWeight: '600',
     fontSize: 14,
+  },
+  emptyContainer: {
+    flex: 1,              
+    justifyContent: 'center', 
+    alignItems: 'center',     
+    marginVertical: '5%'
+  },
+  emptyText: {
+    fontSize: 18,
+    color: '#555',
+    fontWeight: '500',
   },
 });

@@ -45,6 +45,21 @@ router.post('/claim-deal', async (req, res) => {
     let items = userData.items || [];
     let points = userData.points || 0;
 
+    // get deal doc
+    const dealRef = db.collection('deals').doc(dealId);
+    const dealDoc = await dealRef.get();
+
+    if (!dealDoc.exists) {
+      return res.status(404).json({ error: 'Deal not found' });
+    }
+
+    const dealData = dealDoc.data();
+
+    // check if user has already claimed a single use deal
+    if (dealData.oneTimeUse && dealData.redeemedBy?.includes(uid)) {
+      return res.status(400).json({ error: 'You already redeemed this deal.' });
+    }
+
     // check if user has enough points
     if (points < price) {
       return res.status(400).json({ error: 'Not enough points to claim this deal' });
@@ -63,6 +78,15 @@ router.post('/claim-deal', async (req, res) => {
 
     // Save updated items
     await userRef.update({ points: points, items });
+
+    console.log(`${(dealData.redeemedBy || []), uid}`);
+
+    // if single use deal update redeemedBy array
+    if (dealData.oneTimeUse) {
+      await dealRef.update({
+        redeemedBy: [...(dealData.redeemedBy || []), uid]
+      });
+    }
 
     res.status(200).json({ message: 'Deal claimed successfully' });
   }

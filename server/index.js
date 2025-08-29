@@ -17,17 +17,6 @@ app.get("/", (req, res) => {
   });
 });
 
-app.get("/test-db", async (req, res) => {
-  try {
-    const snapshot = await db.collection("users").get();
-    const users = snapshot.docs.map(doc => doc.data());
-    res.json(users);
-  } catch (err) {
-    console.error(err);
-    res.status(500).json({ error: err.message });
-  }
-});
-
 
 app.use("/user", userRoutes);
 app.use("/deal", dealRoutes);

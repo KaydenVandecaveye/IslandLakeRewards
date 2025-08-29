@@ -42,10 +42,19 @@ export default function Settings() {
 
         {/* Settings Content */}
         <View style={styles.content}>
-
             <Pressable style={styles.optionBox} onPress={() => setModalVisible(true)}>
                 <Text style={styles.optionText}>Log Out</Text>
                 <Ionicons name="log-out-outline" size={20} color="#555" />
+            </Pressable>
+
+            <Pressable style={styles.optionBox} onPress={() => router.push("/settings/TOS")}>
+                <Text style={styles.optionText}>Terms of Use</Text>
+                <Ionicons name="document-text-outline" size={20} color="#555" />
+            </Pressable>
+
+            <Pressable style={styles.optionBox} onPress={() => router.push("/settings/PP")}>
+                <Text style={styles.optionText}>Privacy Policy</Text>
+                <Ionicons name="eye-off-outline" size={20} color="#555" />
             </Pressable>
         </View>
 
@@ -60,19 +69,19 @@ export default function Settings() {
                 <View style={styles.modalContainer}>
                     <Text style={styles.modalText}>Are you sure you want to log out?</Text>
                     <View style={styles.modalButtons}>
-                    <TouchableOpacity
-                        style={[styles.modalButton, { backgroundColor: "#ccc" }]}
-                        onPress={() => setModalVisible(false)}
-                    >
-                        <Text>Cancel</Text>
-                    </TouchableOpacity>
+                      <TouchableOpacity
+                          style={[styles.modalButton, { backgroundColor: "#ccc" }]}
+                          onPress={() => setModalVisible(false)}
+                      >
+                          <Text>Cancel</Text>
+                      </TouchableOpacity>
 
-                    <TouchableOpacity
-                        style={[styles.modalButton, { backgroundColor: "#f55" }]}
-                        onPress={handleLogOut}
-                    >
-                        <Text style={{ color: "#fff" }}>Log Out</Text>
-                    </TouchableOpacity>
+                      <TouchableOpacity
+                          style={[styles.modalButton, { backgroundColor: "#f55" }]}
+                          onPress={handleLogOut}
+                      >
+                          <Text style={{ color: "#fff" }}>Log Out</Text>
+                      </TouchableOpacity>
                     </View>
                 </View>
             </View>
@@ -121,7 +130,6 @@ const styles = StyleSheet.create({
     fontSize: 16,
     color: "#333",
   },
-  
   backButton: {
     position: "absolute",
     top: 50,

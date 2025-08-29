@@ -34,6 +34,7 @@ export default function ForgotPassword() {
 
   return (
     <View style={styles.container}>
+        
       <Text style={styles.title}>Forgot Password</Text>
       <Text style={styles.subtitle}>
         Enter your email below and we’ll send you a link to reset your password.

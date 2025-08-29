@@ -70,28 +70,33 @@ const Inventory: React.FC<InventoryProps> = ({ items, uid }) => {
 
         <ScrollView contentContainerStyle={styles.list}>
 
-          {/* Inventory list */}
-          {items?.map((item) => (
-            <View key={item.id} style={styles.card}>
-
-              <View style={styles.cardContent}>
-                <View style={styles.textContainer}>
-                  <Text>{item.title}</Text>
-                  <Text style={styles.name}>{item.name}</Text>
-                  <Text style={styles.desc}>{item.description}</Text>
-                  <Text style={styles.qty}>Quantity: {item.quantity}</Text>
-                </View>
-
-              
-                <TouchableOpacity
-                  style={styles.redeemButton}
-                  onPress={() => handleRedeem(item)}
-                >
-                  <Text style={styles.redeemButtonText}>Redeem</Text>
-                </TouchableOpacity>
-              </View>
+        {items.length === 0 ? (
+            <View style={styles.emptyContainer}>
+              <Text style={styles.emptyText}>Nothing here</Text>
             </View>
-          ))}
+          ) : (
+            // Inventory list
+            items.map((item) => (
+              <View key={item.id} style={styles.card}>
+                <View style={styles.cardContent}>
+                  <View style={styles.textContainer}>
+                    <Text>{item.title}</Text>
+                    <Text style={styles.name}>{item.name}</Text>
+                    <Text style={styles.desc}>{item.description}</Text>
+                    <Text style={styles.qty}>Quantity: {item.quantity}</Text>
+                  </View>
+
+                  <TouchableOpacity
+                    style={styles.redeemButton}
+                    onPress={() => handleRedeem(item)}
+                  >
+                    <Text style={styles.redeemButtonText}>Redeem</Text>
+                  </TouchableOpacity>
+                </View>
+              </View>
+            ))
+          )}
+
 
         </ScrollView>
 
@@ -203,5 +208,16 @@ const styles = StyleSheet.create({
       color: '#fff',
       fontWeight: '600',
       fontSize: 14,
+    },
+    emptyContainer: {
+      flex: 1,              
+      justifyContent: 'center', 
+      alignItems: 'center',     
+                  
+    },
+    emptyText: {
+      fontSize: 18,
+      color: '#555',
+      fontWeight: '500',
     },
 });
