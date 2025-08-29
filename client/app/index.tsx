@@ -95,9 +95,17 @@ export default function HomeScreen() {
         <Text style={styles.buttonText}>Log In</Text>
       </TouchableOpacity>
 
-      <TouchableOpacity onPress={() => router.push('/SignUp')}>
-        <Text style={styles.link}>Don't have an account? Sign up</Text>
-      </TouchableOpacity>
+      <View style={{ marginTop: 8, alignItems: 'center' }}>
+        <TouchableOpacity onPress={() => router.push('/SignUp')}>
+          <Text style={styles.link}>Don’t have an account? Sign up</Text>
+        </TouchableOpacity>
+
+        <TouchableOpacity onPress={() => router.push('/ForgotPassword')}>
+          <Text style={styles.link}>Forgot password?</Text>
+        </TouchableOpacity>
+      </View>
+
+
     </View>
   );
 }
@@ -124,5 +132,10 @@ const styles = StyleSheet.create({
     marginBottom: 16,
   },
   buttonText: { color: '#fff', fontSize: 16, fontWeight: 'bold' },
-  link: { color: '#3c847e', fontSize: 14 },
+  link: {
+    color: '#3c847e',
+    fontSize: 16,
+    marginBottom: '5%'
+  },
+
 });
