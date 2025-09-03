@@ -16,11 +16,9 @@ export default function Main() {
   // fetch user data and listen for future changes to users doc
   useEffect(() => {
     if (!user) {
-      Alert.alert("No user is signed in.");
+      console.log("No user is signed in.");
       return;
     }
-
-    
 
     const userDocRef = doc(db, "users", user.uid);
 
