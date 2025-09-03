@@ -45,7 +45,7 @@ export default function PrivacyPolicy() {
 
       <Text style={styles.heading}>4. Data Security</Text>
       <Text style={styles.paragraph}>
-        We use reasonable technical measures (such as Firebase’s security protocols) to protect your data. However, no system is 100% secure, and we cannot guarantee absolute security.
+        We use reasonable technical measures to protect your data. However, no system is 100% secure, and we cannot guarantee absolute security.
       </Text>
 
       <Text style={styles.heading}>5. Your Choices</Text>

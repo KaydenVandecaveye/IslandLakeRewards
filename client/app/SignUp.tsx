@@ -31,23 +31,19 @@ export default function SignUp() {
       console.log("Server response:", data);
 
       if (res.ok) {
-        // wait to navigate to main until user doc is created
-        const userDocRef = doc(db, "users", user.uid);
-        await new Promise<void>((resolve) => {
-          const unsub = onSnapshot(userDocRef, (docSnap) => {
-            if (docSnap.exists()) {
-              console.log("Verified Firestore profile exists.");
-              unsub();
-              resolve(); 
-            }
-          });
-        });
-
         Alert.alert("Account created!");
         router.push('/');
       }
-    } catch (error) {
+    } catch (error: any) {
       console.error(error);
+
+      if (error.code  === "auth/weak-password") {
+        Alert.alert("Invalid password",  "Passwords must be at least 6 characters long, please try again.")
+      }
+
+      else if (error.code === "auth/invalid-email") {
+        Alert.alert("Invalid email", "Please enter a valid email to continue.")
+      }
     }
   };
 

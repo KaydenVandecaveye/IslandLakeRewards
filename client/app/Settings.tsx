@@ -44,11 +44,11 @@ export default function Settings() {
       // delete data from firestore
       const res = await fetch(`${API_BASE_URL}/user/deleteUserData/${user.uid}`, {
         method: "DELETE",
-      })
+      });
 
       if (!res.ok) {
         throw new Error("Failed to delete user data");
-      }
+      };
 
       await deleteUser(user);
       router.push("/");

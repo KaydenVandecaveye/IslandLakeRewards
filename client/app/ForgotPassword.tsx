@@ -27,7 +27,14 @@ export default function ForgotPassword() {
       router.push('/');
     } catch (error: any) {
       console.error(error);
-      Alert.alert("Error", error.message || "Failed to send reset email.");
+
+      if (error.code === "auth/invalid-email") {
+        Alert.alert("Invalid email", "Please enter a valid email to continue.")
+      }
+
+      else {
+        Alert.alert("Failed to send email, please try again");
+      }
     }
     setLoading(false);
   };
