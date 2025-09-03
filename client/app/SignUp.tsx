@@ -3,7 +3,7 @@ import { useRouter } from "expo-router";
 import { useState } from "react";
 import { auth, db } from '../config/firebase';
 import { createUserWithEmailAndPassword } from "firebase/auth";
-import { doc, setDoc } from "firebase/firestore";
+import { doc, onSnapshot, setDoc } from "firebase/firestore";
 import { API_BASE_URL } from "../api.config";
 
 export default function SignUp() {
@@ -31,6 +31,18 @@ export default function SignUp() {
       console.log("Server response:", data);
 
       if (res.ok) {
+        // wait to navigate to main until user doc is created
+        const userDocRef = doc(db, "users", user.uid);
+        await new Promise<void>((resolve) => {
+          const unsub = onSnapshot(userDocRef, (docSnap) => {
+            if (docSnap.exists()) {
+              console.log("Verified Firestore profile exists.");
+              unsub();
+              resolve(); 
+            }
+          });
+        });
+
         Alert.alert("Account created!");
         router.push('/');
       }

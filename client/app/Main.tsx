@@ -20,20 +20,26 @@ export default function Main() {
       return;
     }
 
+    
+
     const userDocRef = doc(db, "users", user.uid);
+
     const unsubscribe = onSnapshot(userDocRef, (docSnap) => {
+      console.log("Auth user:", user?.uid);
+      console.log("Firestore docSnap.exists:", docSnap.exists());
+
     if (docSnap.exists()) {
         console.log("User Data: ", docSnap.data());
         
         // set userData context (only place where useUser should be used instead of useStrictUser)
         setUserData(docSnap.data() as UserData);
       } else {
-        Alert.alert("Error", "User data does not exist");
+        console.log("Error", "User data does not exist");
       }
       setLoading(false);
     }, (error) => {
       console.error("onSnapshot error:", error);
-      Alert.alert("Error", "Failed to load user data");
+      console.log("Error", "Failed to load user data");
       setLoading(false);
     });
 

@@ -11,11 +11,14 @@ import {
 import { useRouter } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import { auth } from "@/config/firebase";
+import { deleteUser } from "firebase/auth";
 import { signOut } from "firebase/auth";
+import { API_BASE_URL } from "@/api.config";
 
 export default function Settings() {
   const router = useRouter();
   const [modalVisible, setModalVisible] = useState(false);
+  const [deleteModalVisible, setDeleteModalVisible] = useState(false);
 
   const handleLogOut = async () => {
     console.log("Attempting to log out user...")
@@ -26,6 +29,39 @@ export default function Settings() {
     }
     catch(e) {
         console.error("Error logging out: ", e);
+    }
+  }
+
+  const handleDeleteAccount = async () => {
+    console.log("Attempting to delete account...");
+
+    const user = auth.currentUser;
+    if (!user) return;
+
+    setDeleteModalVisible(false);
+
+    try {
+      // delete data from firestore
+      const res = await fetch(`${API_BASE_URL}/user/deleteUserData/${user.uid}`, {
+        method: "DELETE",
+      })
+
+      if (!res.ok) {
+        throw new Error("Failed to delete user data");
+      }
+
+      await deleteUser(user);
+      router.push("/");
+      alert("Account deleted successfully");
+    }
+    catch (error: any) {
+      if (error.code === "auth/requires-recent-login") {
+        alert("Please log in again before deleting your account.");
+        // redirect to login
+        handleLogOut();
+      } else {
+        console.error("Error deleting account:", error);
+      }
     }
   }
 
@@ -56,6 +92,11 @@ export default function Settings() {
                 <Text style={styles.optionText}>Privacy Policy</Text>
                 <Ionicons name="eye-off-outline" size={20} color="#555" />
             </Pressable>
+
+            <Pressable style={styles.optionBox} onPress={() => setDeleteModalVisible(true)}>
+                <Text style={styles.optionText}>Delete Account</Text>
+                <Ionicons name="trash-outline" size={20} color="#555" />
+            </Pressable>
         </View>
 
         {/* Logout Confirmation Modal */}
@@ -81,6 +122,35 @@ export default function Settings() {
                           onPress={handleLogOut}
                       >
                           <Text style={{ color: "#fff" }}>Log Out</Text>
+                      </TouchableOpacity>
+                    </View>
+                </View>
+            </View>
+        </Modal>
+
+        {/* Delete Account Confirmation Modal */}
+        <Modal
+            transparent={true}
+            visible={deleteModalVisible}
+            animationType="fade"
+            onRequestClose={() => setDeleteModalVisible(false)}
+        >
+            <View style={styles.modalBackground}>
+                <View style={styles.modalContainer}>
+                    <Text style={styles.modalText}>Are you sure you want to delete your account?</Text>
+                    <View style={styles.modalButtons}>
+                      <TouchableOpacity
+                          style={[styles.modalButton, { backgroundColor: "#ccc" }]}
+                          onPress={() => setDeleteModalVisible(false)}
+                      >
+                          <Text>Cancel</Text>
+                      </TouchableOpacity>
+
+                      <TouchableOpacity
+                          style={[styles.modalButton, { backgroundColor: "#f55" }]}
+                          onPress={handleDeleteAccount}
+                      >
+                          <Text style={{ color: "#fff" }}>Delete Account</Text>
                       </TouchableOpacity>
                     </View>
                 </View>

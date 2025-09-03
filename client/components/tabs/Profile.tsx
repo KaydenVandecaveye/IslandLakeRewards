@@ -1,14 +1,24 @@
 import React, { useEffect, useState } from 'react';
-import { View, Text, StyleSheet, SafeAreaView, ScrollView, Pressable } from 'react-native';
+import { View, Text, StyleSheet, SafeAreaView, ScrollView, Pressable, ActivityIndicator } from 'react-native';
 import Inventory from '../ui/Inventory';
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
-import { useStrictUser } from '@/UserContext';
+import { useStrictUser, useUser } from '@/UserContext';
 
 
 const Profile = () => {
   const router = useRouter();
-  const { userData } = useStrictUser();
+  const { userData } = useUser();
+
+  // use useUser() here to avoid throwing an error
+  // firebase docs may not be loaded right away
+  if (!userData) {
+    return (
+      <View style={{ flex: 1, justifyContent: "center", alignItems: "center" }}>
+        <ActivityIndicator size="large" color="#3c847e" />
+      </View>
+    );
+  }
 
   return (
     <SafeAreaView style={styles.container}>
