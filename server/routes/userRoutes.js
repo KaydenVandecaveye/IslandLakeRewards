@@ -65,7 +65,7 @@ router.get('/get-inventory', async (req,res) => {
     res.json(userDoc.data().items);
 });
 
-router.delete("deleteUserData/:uid", async(req, res) => {
+router.delete("/deleteUserData/:uid", async(req, res) => {
     const { uid } = req.params;
 
     try {
@@ -76,6 +76,6 @@ router.delete("deleteUserData/:uid", async(req, res) => {
         console.error("Error deleting user data:", e);
         res.status(500).json({error: "Failed to delete user data"})
     }
-})
+});
 
 module.exports = router;
