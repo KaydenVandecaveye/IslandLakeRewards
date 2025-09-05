@@ -1,13 +1,14 @@
 {
-  "expo": {
-    "name": "IslandLakeRewards",
-    "slug": "islandlakerewards",
-    "scheme": "islandlakerewards", 
-    "ios": {
-      "bundleIdentifier": "com.yourcompany.islandlakerewards"
-    },
-    "android": {
-      "package": "com.yourcompany.islandlakerewards"
+    "expo": {
+      "name": "IslandLakeRewards",
+      "slug": "islandlakerewards",
+      "scheme": "islandlakerewards", 
+      "ios": {
+        "bundleIdentifier": "com.yourcompany.islandlakerewards"
+      },
+      "android": {
+        "package": "com.yourcompany.islandlakerewards"
+      }
     }
   }
-}
+  

@@ -15,7 +15,7 @@ export default {
     ios: {
       supportsTablet: true,
       bundleIdentifier: "com.islandlake.app",
-      icon: "./assets/images/islandlakelogo.png"
+      icon: "./assets/icon.png"
     },
     android: {
       adaptiveIcon: {
